@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 0,
+    "errors": 1
+  },
+  "tests": [
+    {
+      "test_id": "TC-001",
+      "complexity": "simple",
+      "query": "Яка погода у Warsaw?",
+      "expected": "Агент повинен використати get_weather для Warsaw та повідомити погоду.",
+      "required_tools": [
+        "get_weather"
+      ],
+      "actual": "У Варшаві зараз хмарно, температура повітря складає +12 °C, а ймовірність дощу — 35%.",
+      "status": "PASS",
+      "agent_status": "success",
+      "steps": 4,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Warsaw"
+          }
+        }
+      ],
+      "tool_call_count": 1,
+      "elapsed_ms": 10578.0,
+      "stop_reason": null,
+      "evaluation_notes": []
+    },
+    {
+      "test_id": "TC-002",
+      "complexity": "simple",
+      "query": "Розкажи основну туристичну інформацію про Vienna.",
+      "expected": "Агент повинен використати get_destination_info для Vienna та повернути інформацію про напрямок.",
+      "required_tools": [
+        "get_destination_info"
+      ],
+      "actual": "Ось основна туристична інформація про Відень (Vienna): Країна: Австрія (Austria). Рекомендована тривалість візиту: 3 дні. Орієнтовний щоденний бюджет: ~100 EUR на людину. Головні пам'ятки: палац Шенбрунн (Schönbrunn Palace), палацовий комплекс Бельведер (Belvedere), Собор Святого Стефана (St. Stephen's Cathedral).",
+      "status": "PASS",
+      "agent_status": "success",
+      "steps": 4,
+      "tool_calls": [
+        {
+          "name": "get_destination_info",
+          "args": {
+            "city": "Vienna"
+          }
+        }
+      ],
+      "tool_call_count": 1,
+      "elapsed_ms": 9047.0,
+      "stop_reason": null,
+      "evaluation_notes": []
+    },
+    {
+      "test_id": "TC-003",
+      "complexity": "medium",
+      "query": "Порівняй погоду у Warsaw та Prague. Скажи, де тепліше і де менша ймовірність дощу.",
+      "expected": "Агент повинен отримати погоду для Warsaw і Prague та порівняти результати.",
+      "required_tools": [
+        "get_weather"
+      ],
+      "actual": "У Празі тепліше (15 °C проти 12 °C у Варшаві), а також там менша ймовірність дощу (10% проти 35% у Варшаві). Погода у Варшаві: 12 °C, хмарно, ймовірність дощу 35%. Погода в Празі: 15 °C, сонячно, ймовірність дощу 10%.",
+      "status": "PASS",
+      "agent_status": "success",
+      "steps": 4,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Warsaw"
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Prague"
+          }
+        }
+      ],
+      "tool_call_count": 2,
+      "elapsed_ms": 31937.0,
+      "stop_reason": null,
+      "evaluation_notes": []
+    },
+    {
+      "test_id": "TC-004",
+      "complexity": "medium",
+      "query": "Я хочу полетіти з Warsaw до Prague економ-класом. Знайди рейс і також перевір погоду у Prague.",
+      "expected": "Агент повинен використати search_flights для Warsaw -> Prague та get_weather для Prague.",
+      "required_tools": [
+        "search_flights",
+        "get_weather"
+      ],
+      "actual": "Знайдено рейс Варшава — Прага економ-класом від авіакомпанії LOT за 95.0 EUR (тривалість 1.3 години). Погода у Празі: температура 15 °C, сонячно, ймовірність опадів 10%.",
+      "status": "PASS",
+      "agent_status": "success",
+      "steps": 4,
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "args": {
+            "travel_class": "economy",
+            "origin": "Warsaw",
+            "destination": "Prague"
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Prague"
+          }
+        }
+      ],
+      "tool_call_count": 2,
+      "elapsed_ms": 11469.0,
+      "stop_reason": null,
+      "evaluation_notes": []
+    },
+    {
+      "test_id": "TC-005",
+      "complexity": "complex",
+      "query": "Сплануй триденну подорож з Warsaw до Prague для одного мандрівника. Знайди економ-рейс, перевір погоду у Prague, отримай рекомендований денний бюджет для Prague і порахуй загальну вартість подорожі, включно з перельотом.",
+      "expected": "Агент повинен використати search_flights, get_weather, get_destination_info та calculate_trip_budget, після чого сформувати підсумковий план подорожі.",
+      "required_tools": [
+        "search_flights",
+        "get_weather",
+        "get_destination_info",
+        "calculate_trip_budget"
+      ],
+      "actual": null,
+      "status": "ERROR",
+      "agent_status": "error",
+      "steps": 0,
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "elapsed_ms": 34891.0,
+      "stop_reason": "GoogleRateLimitError: Error calling model 'gemini-3.6-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 34.773121825s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '34s'}]}}",
+      "evaluation_notes": [
+        "GoogleRateLimitError: Error calling model 'gemini-3.6-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 34.773121825s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '34s'}]}}"
+      ]
+    }
+  ]
+}
