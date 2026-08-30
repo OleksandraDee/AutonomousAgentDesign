@@ -1,11 +1,5 @@
 # Autonomous Agent Design — Домашнє завдання №1: ReAct Agent у LangGraph
 
-## Студент
-
-**Ім'я:** Oleksandra Dembitska
-
-**Курс:** Autonomous Agent Design
-
 ---
 
 # Огляд проєкту
