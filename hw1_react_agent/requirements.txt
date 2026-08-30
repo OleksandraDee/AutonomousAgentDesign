@@ -1,0 +1,6 @@
+langgraph
+langchain
+langchain-core
+langchain-google-genai
+pydantic>=2.0
+python-dotenv
